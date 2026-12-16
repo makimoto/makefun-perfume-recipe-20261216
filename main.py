@@ -20,6 +20,9 @@ RECIPE = (
 
 
 def main() -> None:
+    # Gate guard: the judged text must be 1-800 characters; fail loudly
+    # during development rather than emit an invalid entry.
+    assert 1 <= len(RECIPE) <= 800, f"recipe is {len(RECIPE)} characters"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(RECIPE, encoding="utf-8")
